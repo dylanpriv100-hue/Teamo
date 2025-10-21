@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Te amo con todo mi corazón 💗</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #ffb6e6; /* rosa más clarito */
+      font-family: "Lucida Handwriting", "Brush Script MT", cursive;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .emojis {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .emoji {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    button {
+      background-color: white;
+      color: #ff009d;
+      border: none;
+      padding: 18px 30px;
+      font-size: 1.4rem;
+      font-family: "Lucida Handwriting", "Brush Script MT", cursive;
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 0, 150, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background-color: #ffe6f6;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      color: white;
+      text-shadow: 0 0 12px #ff6bda;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="emojis" id="emojis"></div>
+
+  <div class="content">
+    <button id="boton">Tócame 💖</button>
+    <h1 id="mensaje">Te amo con todo mi corazón 💗✨</h1>
+  </div>
+
+  <script>
+    // Crear emojis intercalados aleatoriamente
+    const fondo = document.getElementById("emojis");
+    const emojis = ["💗", "✨"];
+    for (let i = 0; i < 150; i++) {
+      const span = document.createElement("span");
+      span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      span.classList.add("emoji");
+      span.style.left = Math.random() * 100 + "vw";
+      span.style.top = Math.random() * 100 + "vh";
+      span.style.fontSize = (1 + Math.random() * 2) + "rem";
+      span.style.opacity = 0.15 + Math.random() * 0.3;
+      fondo.appendChild(span);
+    }
+
+    const boton = document.getElementById("boton");
+    const mensaje = document.getElementById("mensaje");
+
+    boton.addEventListener("click", () => {
+      boton.style.display = "none";
+      mensaje.style.display = "block";
+    });
+  </script>
+</body>
+</html>
